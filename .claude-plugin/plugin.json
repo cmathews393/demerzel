@@ -1,0 +1,19 @@
+{
+  "name": "demerzel",
+  "version": "0.1.0",
+  "description": "Claude focused plugin created to assist with various tasks and coding workflows.",
+  "author": {
+    "name": "0xChloe"
+  },
+  "license": "MIT",
+  "keywords": ["workflow", "productivity", "coding"],
+  "userConfig": {
+    "mode": {
+      "type": "string",
+      "title": "Default mode",
+      "description": "How demerzel works with you by default. guided: Claude leads and builds whole tasks. pair: you lead, Claude assists with small changes. ask: reference only, no code edits. Override per session with /demerzel:mode.",
+      "options": ["guided", "pair", "ask"],
+      "default": "guided"
+    }
+  }
+}

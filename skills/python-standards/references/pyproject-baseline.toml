@@ -1,0 +1,48 @@
+# Baseline ruff + ty config for projects with no existing tooling config.
+# Merge into pyproject.toml; adjust target-version to match requires-python.
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "N",        # pep8-naming
+    "UP",       # pyupgrade
+    "B",        # flake8-bugbear
+    "ANN",      # flake8-annotations (enforces arg/return annotations, bans Any via ANN401)
+    "C4",       # flake8-comprehensions
+    "SIM",      # flake8-simplify
+    "RET",      # flake8-return
+    "PTH",      # flake8-use-pathlib
+    "BLE",      # blind except
+    "T20",      # print statements
+    "G",        # logging format (G004 bans inline f-strings in log calls)
+    "TID",      # tidy imports (bans stdlib logging, see below)
+    "PL",       # pylint
+    "RUF",      # ruff-specific
+]
+ignore = [
+    "PLR0913",  # too many arguments — judge case by case
+]
+
+# Treat loguru's logger as a logger so the G rules apply to it.
+logger-objects = ["loguru.logger"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"logging".msg = "Use loguru (`from loguru import logger`) instead of stdlib logging."
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004"]  # magic values are fine in tests
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ty.terminal]
+error-on-warning = true

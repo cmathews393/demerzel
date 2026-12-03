@@ -1,0 +1,13 @@
+{
+  "name": "demerzel",
+  "owner": {
+    "name": "0xChloe"
+  },
+  "plugins": [
+    {
+      "name": "demerzel",
+      "source": "./",
+      "description": "Claude focused plugin created to assist with various tasks and coding workflows."
+    }
+  ]
+}
